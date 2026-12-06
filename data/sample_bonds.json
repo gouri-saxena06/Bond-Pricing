@@ -1,0 +1,14 @@
+[
+ {"id":"FIXED-ANNUAL-ACT365","spread_bps":120,"terms":{"issue_date":"2023-03-15","maturity_date":"2028-03-15","coupon_rate":"0.0925","frequency":1,"day_count":"ACT/365F"}},
+ {"id":"FIXED-SEMI-30360","spread_bps":80,"terms":{"issue_date":"2022-06-30","maturity_date":"2032-06-30","coupon_rate":"0.0775","frequency":2,"day_count":"30/360US","eom":true}},
+ {"id":"QUARTERLY-ACT360","spread_bps":210,"terms":{"issue_date":"2024-01-10","maturity_date":"2027-01-10","coupon_rate":"0.1050","frequency":4,"day_count":"ACT/360"}},
+ {"id":"ISDA-LEAP-SPAN","spread_bps":50,"terms":{"issue_date":"2020-02-29","maturity_date":"2030-02-28","coupon_rate":"0.0710","frequency":2,"day_count":"ACT/ACT ISDA"}},
+ {"id":"ICMA-SEMI","spread_bps":35,"terms":{"issue_date":"2021-08-15","maturity_date":"2031-08-15","coupon_rate":"0.0705","frequency":2,"day_count":"ACT/ACT ICMA"}},
+ {"id":"ZERO-COUPON","spread_bps":150,"terms":{"issue_date":"2024-05-20","maturity_date":"2029-05-20","coupon_rate":"0","frequency":1,"day_count":"ACT/365F"}},
+ {"id":"STEP-UP","spread_bps":160,"terms":{"issue_date":"2024-04-01","maturity_date":"2029-04-01","coupon_rate":"0.0800","frequency":2,"day_count":"30/360US","step_ups":[["2026-04-01","0.0900"],["2027-10-01","0.1000"]]}},
+ {"id":"AMORTIZING","spread_bps":140,"terms":{"issue_date":"2023-07-01","maturity_date":"2028-07-01","coupon_rate":"0.0950","frequency":4,"day_count":"ACT/365F","amortization":[["2026-07-01","0.25"],["2027-01-01","0.25"],["2027-07-01","0.25"]]}},
+ {"id":"CALLABLE","spread_bps":90,"terms":{"issue_date":"2023-09-15","maturity_date":"2033-09-15","coupon_rate":"0.0850","frequency":2,"day_count":"30/360US","calls":[["2028-09-15","101"],["2030-09-15","100"]]}},
+ {"id":"PUTTABLE","spread_bps":110,"terms":{"issue_date":"2023-11-01","maturity_date":"2031-11-01","coupon_rate":"0.0890","frequency":2,"day_count":"30/360US","puts":[["2028-11-01","100"]]}},
+ {"id":"EX-COUPON-15D","spread_bps":100,"terms":{"issue_date":"2022-12-20","maturity_date":"2032-12-20","coupon_rate":"0.0800","frequency":2,"day_count":"ACT/365F","ex_coupon_days":15}},
+ {"id":"SHORT-STUB","spread_bps":130,"terms":{"issue_date":"2026-09-10","maturity_date":"2031-03-15","coupon_rate":"0.0900","frequency":2,"day_count":"30/360US"}}
+]

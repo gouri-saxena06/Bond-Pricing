@@ -1,0 +1,35 @@
+== bondengine 1.0.0 | settlement 2026-12-07 | benchmark curve 10 pillars ==
+
+bond                     yield%        clean    accrued        dirty  ModDur   Convex     DV01
+FIXED-ANNUAL-ACT365      7.5041   101.977731   6.766438   108.744169   1.105     2.31  0.01201
+FIXED-SEMI-30360         7.5422   100.921959   3.379861   104.301820   4.317    23.62  0.04503
+QUARTERLY-ACT360         8.0500   100.221642   1.691667   101.913308   0.093     0.03  0.00094
+ISDA-LEAP-SPAN           7.0671   100.077775   1.964658   102.042433   2.788     9.71  0.02845
+ICMA-SEMI                7.0265   100.078013   2.183967   102.261980   3.855    18.39  0.03942
+ZERO-COUPON              7.9950    82.811767   0.000000    82.811767   2.271     7.26  0.01880
+STEP-UP                  8.0816   103.184444   1.650000   104.834444   2.027     5.33  0.02125
+AMORTIZING               7.7632    75.898430   1.307877    77.206306   0.682     0.99  0.00526
+CALLABLE                 7.7330   103.965210   1.936111   105.901321   5.030    32.22  0.05327  price-to-worst 102.1021 (call 2028-09-15)
+                      -> at clean 103.00: yield-to-worst 7.1945% via call on 2028-09-15
+PUTTABLE                 7.7926   104.426490   0.890000   105.316490   3.912    19.06  0.04120
+EX-COUPON-15D            7.7778   101.060390  -0.284932   100.775459   4.742    27.72  0.04779
+SHORT-STUB               7.9451   103.737437   2.050000   105.787437   3.449    14.96  0.03648
+
+== Parity & performance ==
+fast-vs-Decimal clean price, 400 random bonds: max |err| = 4.263e-14 per 100 face
+vectorised yield round-trip: max |dy| = 2.574e-15 (NaN count 0)
+Decimal reference (build+price+solve) per bond: p50=8.67 ms  p99=42.81 ms  -> 87 bonds/s
+cash-flow compile (schedule+exact math): 5,738 bonds/s
+vectorised repricing, N=100,000, K=57: p50=38.0 ms p99=55.8 ms -> 2,630,449 bonds/s
+vectorised price+duration+convexity+DV01 : p50=167.3 ms -> 597,733 bonds/s
+vectorised yield solve (Newton+bisect)   : p50=613.7 ms -> 162,940 bonds/s
+
+== Price elasticity of demand (simulated subscription data, true eps = 1.8) ==
+eps_hat = 1.7735  95% CI (HC3, t) = [1.5501, 1.9969]  bootstrap = [1.5766, 2.0162]  R2 = 0.113
+FIXED-SEMI-30360: cutting yield 50bp moves clean price 100.9220 -> 103.2046 (+2.26%)
+  expected demand change @ eps point  = -3.89% | revenue ratio 0.9828
+  expected demand change @ eps CI low = -3.41% | revenue ratio 0.9878
+  expected demand change @ eps CI high= -4.37% | revenue ratio 0.9780
+  yield semi-elasticity d lnQ/dy = eps*D_mod = 7.66 per unit yield
+
+Wrote /home/claude/yubi-challenge-p1-bond-pricing/results/pricing_table.csv and /home/claude/yubi-challenge-p1-bond-pricing/results/benchmarks.json
