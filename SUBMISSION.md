@@ -3,7 +3,7 @@
 **Candidate Name:** Gouri Saxena
 **Institution \& Roll Identifier:** VIT Bhopal University \& 23BEY10087
 **GitHub Repository Link:** https://github.com/gouri-saxena06/Bond-Pricing
-**Target Commit Hash:** \[SHA]
+**Target Commit Hash:** b119342d5306206c629e382803620ba10d3d1b97
 
 ## 1\. Problem Definition
 
@@ -20,12 +20,12 @@ Trade-offs: exact Decimal reference (slow) plus a vectorised float64 path (fast)
 
 ## 3\. User Interface
 
-CLI report (`make run`) plus `results/pricing\\\_table.csv` and `benchmarks.json`. No GUI: reviewers need reproducibility.
+CLI report (`make run`) plus `results/pricing\\\\\\\_table.csv` and `benchmarks.json`. No GUI: reviewers need reproducibility.
 
 ## 4\. System Architecture \& Technical Approach
 
 Price = Σ CFₖ(1+y/f)^(−tₖ). Day-count fractions are exact `Fraction`s; money is 50-digit `Decimal`; rounding only at quote time. Schedules generate backward from maturity (no month-end drift), with stubs, EOM, business-day adjustment. Yield solve: Newton inside a bisection bracket (price is strictly decreasing in yield, so the root is unique). Duration/convexity are analytic. Calls/puts are truncated-cash-flow scenarios; yield-to-worst is the minimum.
-Fast path compiles cash flows once into padded NumPy matrices; repricing is `exp(−t·log1p(y/f))` and a row sum. Elasticity: `ln Q = a − ε ln P`, OLS with HC3 errors and t-interval; `∂lnQ/∂y = ε·D\\\_mod` links demand to duration.
+Fast path compiles cash flows once into padded NumPy matrices; repricing is `exp(−t·log1p(y/f))` and a row sum. Elasticity: `ln Q = a − ε ln P`, OLS with HC3 errors and t-interval; `∂lnQ/∂y = ε·D\\\\\\\_mod` links demand to duration.
 
 ## 5\. Invariants, Concurrency \& Edge Conditions
 
